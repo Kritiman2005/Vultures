@@ -1,0 +1,40 @@
+# ===== VULTURES INVOICE BOT - DOCKER COMPOSE =====
+
+services:
+  vultures-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vultures-invoice-bot
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      # Add your environment variables here
+      # - TWILIO_ACCOUNT_SID=${TWILIO_ACCOUNT_SID}
+      # - TWILIO_AUTH_TOKEN=${TWILIO_AUTH_TOKEN}
+      # - GEMINI_API_KEY=${GEMINI_API_KEY}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+# Optional: For development with hot reload
+  # vultures-dev:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile
+  #   container_name: vultures-dev
+  #   ports:
+  #     - "8001:8000"
+  #   environment:
+  #     - PORT=8000
+  #   volumes:
+  #     - .:/app
+  #   command: ["python", "-m", "uvicorn", "services.messaging.message_handler:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+  #   profiles:
+  #     - dev
+
